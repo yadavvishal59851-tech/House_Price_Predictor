@@ -2,7 +2,7 @@ import streamlit as st
 import pickle
 import pandas as pd
 
-with open('house_pipeline.pk1', "rb") as file:
+with open('house_pipeline.pkl', "rb") as file:
     model = pickle.load(file)
 
 st.header("House price Predict")
@@ -11,7 +11,7 @@ new_house = pd.DataFrame({
     "bedrooms": [4],
     "bathrooms": [3],
     "Age": [2],
-    "Location": ["Surat"]
+    "Location": ["surat"]
 })
 
 area = st.number_input(label="Input area of House", min_value=100, max_value=4000)
@@ -25,7 +25,7 @@ new_house = pd.DataFrame({
     "bedrooms": [bedrooms],
     "bathrooms": [bathrooms],
     "Age": [Age],
-    "Location": ["Location"]
+    "Location": [Location]
 })
 
 
